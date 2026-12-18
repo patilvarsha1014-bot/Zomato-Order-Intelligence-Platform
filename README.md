@@ -1,24 +1,49 @@
-# Part A — Data Foundation and Statistical Audit
+# Zomato Order Intelligence Platform
+
+An end-to-end machine learning and MLOps project for food-delivery operations. The platform combines delivery-time prediction, cancellation-risk prediction, customer segmentation, a retrieval-based support assistant, API serving, monitoring, drift detection and responsible AI evaluation.
 
 ## 1. Project Overview
 
-This project focuses on building a reliable data foundation for analysing food delivery operations.
+The project is divided into five parts.
 
-Part A includes:
-- Generating datasets.
-- Cleaning and standardising raw order data.
-- Handling missing values and duplicate records.
-- Splitting data into training and testing datasets.
-- Detecting outliers using the IQR method.
-- Imputing missing values using training data statistics.
-- Performing data analysis using Pandas and NumPy.
-- Exploratory Data Analysis (EDA).
-- Statistical hypothesis testing and confidence interval estimation.
+| Part | Description |
+|---|---|
+| Part A | Data generation, cleaning, preprocessing, statistical audit and exploratory analysis |
+| Part B | ETA prediction and cancellation-risk modelling |
+| Part C | Customer segmentation, profiling and anomaly detection |
+| Part D | Support assistant, retrieval strategies and input/output guardrails |
+| Part E | API, packaging, release gates, monitoring, drift detection and responsible AI |
+
+### Main Models
+
+**ETA Prediction**
+- Model: XGBoost Regressor
+- Test RMSE: approximately 4.96 minutes
+- Test MAE: approximately 3.59 minutes
+- Test R²: approximately 0.887
+
+**Cancellation-Risk Prediction**
+- Model: Logistic Regression
+- Selected threshold: 0.09
+- False-negative cost: ₹120
+- False-positive cost: ₹15
+
+**Support Assistant**
+- Dense retrieval
+- BM25 keyword retrieval
+- Hybrid retrieval using reciprocal rank fusion
+- Cross-encoder reranking
+- Deterministic grounded answer generation
 
 ## 2. Project Structure
 
 ```text
 Cap_Project/
+│
+├── app/
+│   ├── main.py
+│   ├── rag_answer.py
+│   └── ticket_triage.py
 │
 ├── data/
 │   ├── generate_data.py
@@ -29,160 +54,333 @@ Cap_Project/
 │   ├── interactions.csv
 │   ├── tickets.csv
 │   ├── help_center.json
-│   ├── golden_set.json
-│   ├── train.csv
-│   ├── test.csv
-│   ├── train_imputed.csv
-│   └── test_imputed.csv
+│   └── golden_set.json
+│
+├── docs/
+│   ├── model_card_eta.md
+│   ├── model_card_cancel_risk.md
+│   ├── privacy_assessment.md
+│   ├── decisions.md
+│   ├── human_oversight_policy.md
+│   └── verification_log.md
+│
+├── guardrails/
+│   ├── input_guard.py
+│   └── output_guard.py
+│
+├── mlops/
+│   ├── drift.py
+│   ├── fairness.py
+│   ├── human_oversight.py
+│   ├── monitoring.py
+│   └── pipeline_gates.py
+│
+├── models/
+│   ├── eta_pipeline.joblib
+│   ├── cancel_pipeline.joblib
+│   └── cancel_threshold.json
+│
+├── prompts/
 │
 ├── reports/
-│   └── partA_data_audit.md
 │
 ├── scripts/
-│   └── partA_clean_and_audit.py
+│   ├── partA_clean_and_audit.py
+│   ├── partB_eta.py
+│   ├── partB_cancel.py
+│   ├── partC_customer_intelligence.py
+│   ├── partD_build_index.py
+│   └── verify_partE_pipelines.py
 │
 ├── src/
+│   ├── analysis.py
 │   ├── cleaning.py
-│   ├── preprocessing.py
-│   └── analysis.py
+│   ├── features.py
+│   └── preprocessing.py
 │
+├── tests/
+│   ├── api_checks.py
+│   └── monitoring_load_test.py
+│
+├── requirements.txt
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
 └── README.md
 ```
 
-## 3. Data Dictionary — orders.csv
+Additional generated files, reports and evaluation scripts are maintained in their respective folders.
 
-The `orders.csv` file contains raw food delivery order information.
+## 3. Environment Setup
 
-| Column | Description |
-|---|---|
-| id | Unique identifier for each order. |
-| restaurant_id | Unique identifier of the restaurant associated with the order. |
-| order_ts | Date and time when the order was placed. |
-| city | City where the order was placed. |
-| items | Number of items included in the order. |
-| order_value_inr | Total order value in Indian Rupees (INR). |
-| distance_km | Delivery distance in kilometres. |
-| prep_time_min | Restaurant food preparation time in minutes. |
-| rider_load | Number of orders assigned to the delivery rider. |
-| weather | Weather condition during delivery. |
-| payment_mode | Payment method used for the order. |
-| promo_used | Indicates whether a promotional offer was used. |
-| delivery_time_min | Total delivery time in minutes. |
-| cancelled | Indicates whether the order was cancelled. |
-| refund_issued | Indicates whether a refund was issued. |
+Python 3.12 is used for the project.
 
-## 4. Description of Other Data Files
+Create and activate a virtual environment.
 
-| File | Description |
-|---|---|
-| restaurants.csv | Contains restaurant information and restaurant-related attributes. |
-| customers.csv | Contains customer information and customer-related attributes. |
-| anomaly_truth.csv | Contains ground-truth information about anomalies in the generated data. |
-| interactions.csv | Contains customer interaction records. |
-| tickets.csv | Contains customer support ticket records. |
-| help_center.json | Contains help-centre information in JSON format. |
-| golden_set.json | Contains a reference set of records for validation and evaluation. |
-| train.csv | Training dataset created using stratified sampling, retaining original missing values. |
-| test.csv | Testing dataset created using stratified sampling, retaining original missing values. |
-| train_imputed.csv | Training dataset after missing-value imputation. |
-| test_imputed.csv | Testing dataset after applying training-derived imputation values. |
-
-## 5. Source Code Description
-
-| File | Description |
-|---|---|
-| data/generate_data.py | Generates the raw datasets used in the project. |
-| src/cleaning.py | Implements the four data-cleaning steps and records the audit log. |
-| src/preprocessing.py | Performs train-test splitting, outlier detection and missing-value imputation. |
-| src/analysis.py | Performs data merging, Pandas and NumPy analysis, EDA and statistical tests. |
-| scripts/partA_clean_and_audit.py | Main execution script for the complete Part A workflow. |
-
-## 6. Part A Data Cleaning Summary
-
-| Stage | Rows | Missing Cells |
-|---|---:|---:|
-| Raw dataset | 12,400 | 1,245 |
-| After removing duplicates | 12,000 | 1,200 |
-| After standardising text | 12,000 | 1,440 |
-| After converting data types | 12,000 | 1,440 |
-| After removing invalid records | 11,960 | 1,437 |
-
-Final cleaned dataset: **11,960 rows**.
-
-## 7. Train-Test Split and Preprocessing
-
-- Training data: 9,568 rows (80%).
-- Testing data: 2,392 rows (20%).
-- Stratified splitting based on the `cancelled` column.
-- Random state: 42.
-- Outliers detected using the Interquartile Range (IQR) method.
-- Missing numerical values imputed using training-set medians.
-- Missing weather values imputed using the training-set mode.
-- The same training-derived imputation values are applied to the testing dataset.
-
-### Imputation Values
-
-| Column | Training Value Used |
-|---|---:|
-| distance_km | 3.56 |
-| prep_time_min | 18.2 |
-| rider_load | 2.0 |
-| weather | clear |
-
-## 8. Analysis and Statistical Methods
-
-The following methods are implemented in Part A:
-
-- Pandas groupby aggregation by city and weather.
-- Left joins with restaurant and customer datasets.
-- NumPy Boolean masking and array operations.
-- Comparison of Pandas and NumPy results.
-- Skewness analysis and log transformation.
-- Correlation analysis.
-- Data quality assessment.
-- Mann-Whitney U test.
-- Kruskal-Wallis test.
-- Chi-square test of independence.
-- 95% confidence interval for mean delivery time.
-
-## 9. How to Run the Project
-
-### Step 1: Install required libraries
-
-```bash
-pip install pandas numpy scipy scikit-learn
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 ```
 
-### Step 2: Generate the datasets
+Install dependencies:
 
-Run from the project root directory:
+```bash
+pip install -r requirements.txt
+```
+
+Expected result: All required project dependencies are installed successfully.
+
+Run all project commands from the repository root.
+
+For Python module execution, set:
+
+**Windows PowerShell**
+```powershell
+$env:PYTHONPATH = "."
+```
+
+**Linux/macOS**
+```bash
+export PYTHONPATH=.
+```
+
+## 4. Reproduction Workflow
+
+Execute the project stages in order.
+
+### Step 1: Generate datasets
 
 ```bash
 python data/generate_data.py
 ```
 
-### Step 3: Execute the complete Part A workflow
+Expected result: Generated CSV and JSON datasets are available in `data/`.
+
+### Step 2: Data cleaning and audit
 
 ```bash
 python -m scripts.partA_clean_and_audit
 ```
 
-The master script performs data cleaning, preprocessing and analysis.
+Expected result: Cleaned dataset and `reports/partA_data_audit.md` are generated.
 
-## 10. Part A Execution Result
+### Step 3: ETA and cancellation modelling
 
-The complete Part A workflow was executed successfully.
+Run the following commands from the repository root in the project environment.
 
-Key results:
+**ETA model training and evaluation**
 
-- Final cleaned records: 11,960.
-- Training records: 9,568.
-- Testing records: 2,392.
-- Training outliers detected: 124.
-- Testing outliers detected: 30.
-- Missing values after imputation: 0.
-- Pandas and NumPy consistency checks passed.
+```bash
+python scripts/partB_eta.py
+```
+Expected result: ETA modelling and evaluation outputs are generated.
 
-Detailed cleaning results and audit information are available in:
+**Cancellation-risk model training and evaluation**
 
-`reports/partA_data_audit.md`
+```bash
+python scripts/partB_cancel.py
+```
+Expected result: Cancellation-risk modelling and evaluation outputs are generated.
+
+**Final ETA evaluation**
+
+```bash
+python scripts/partB_eta_final_evaluation.py
+```
+Expected result: Final ETA model evaluation metrics are generated.
+
+**Neural-network challenger**
+
+```bash
+python scripts/partB_neural_challenger.py
+```
+Expected result: Neural-network challenger training and evaluation results are generated.
+
+Note: Run these scripts only when their required input datasets and intermediate artifacts are available.
+
+### Step 4: Customer intelligence
+
+```bash
+python scripts/partC_customer_intelligence.py
+```
+
+Expected result: Customer segmentation profiles, PCA results and anomaly evaluation reports.
+
+### Step 5: Support assistant retrieval index
+
+```bash
+python scripts/partD_build_index.py
+```
+
+Expected result: Persistent ChromaDB retrieval index is created under `models/partD_chroma/`.
+
+### Step 6: Part E pipeline verification
+
+```bash
+python scripts/verify_partE_pipelines.py
+```
+
+Expected result: Saved ETA and cancellation pipelines are loaded and their preprocessing and estimator components are displayed.
+
+### Step 7: Fairness evaluation
+
+```bash
+python mlops/fairness.py
+```
+
+Expected result: City-level fairness metrics and fairness summary are generated.
+
+### Step 8: Human oversight evaluation
+
+```bash
+python mlops/human_oversight.py
+```
+
+Expected result: Risk-band counts and cost evaluation are generated in `reports/human_oversight_bands.csv`.
+
+### Step 9: Drift evaluation
+
+```bash
+python mlops/drift.py
+```
+
+Expected result: PSI-based drift evaluation reports are generated.
+
+### Step 10: API tests
+
+With the API running, execute:
+
+```bash
+python tests/api_checks.py
+```
+
+Expected result: API endpoint and validation checks are executed.
+
+### Step 11: Monitoring load test
+
+```bash
+python tests/monitoring_load_test.py
+```
+
+Expected result: Monitoring load-test metrics and request results are reported.
+
+**Note:** Run evaluation scripts using the project environment and the required input datasets and saved model artifacts. Some experiments require previously generated files.
+
+## 5. Free-Path and Deployment Choices
+
+The project uses locally executable components and avoids paid model APIs.
+
+| Component | Implementation |
+|---|---|
+| ETA model | Saved XGBoost pipeline |
+| Cancellation model | Saved Logistic Regression pipeline |
+| Answer generation | Deterministic grounded stub |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
+| Vector database | ChromaDB persistent client |
+| Keyword retrieval | BM25 |
+| Reranking | Cross-encoder |
+| API | FastAPI |
+| Server | Uvicorn |
+| Containerization | Dockerfile provided; Docker not used for local verification |
+
+The support assistant uses a deterministic stub to produce grounded answers from retrieved policy documents. It does not require a paid generative AI API.
+
+The embedding and reranking models are obtained through the Sentence Transformers library and may require an initial model download.
+
+Docker was not used because of the local Windows virtualization limitation. The Python installation and API verification path was used instead.
+
+## 6. Running the API
+
+Ensure the following files exist:
+
+```text
+models/eta_pipeline.joblib
+models/cancel_pipeline.joblib
+models/cancel_threshold.json
+```
+
+Activate the virtual environment and install dependencies.
+
+Set the Python path:
+
+```powershell
+$env:PYTHONPATH = "."
+```
+
+Start the API from the repository root:
+
+```bash
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Expected result: Uvicorn starts the FastAPI application on port 8000 and loads the saved prediction models.
+
+### Available Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/` | API welcome and version information |
+| GET | `/health` | Health check |
+| GET | `/info` | Model and project information |
+| POST | `/predict/eta` | Delivery-time prediction |
+| POST | `/predict/cancel-risk` | Cancellation-risk prediction |
+| POST | `/support/ask` | Retrieval-based support response |
+
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+Health check:
+
+```text
+http://127.0.0.1:8000/health
+```
+
+Expected health response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Stop the server using `Ctrl+C`.
+
+## 7. Monitoring and Responsible AI
+
+The platform includes:
+
+- API request and error monitoring.
+- Latency tracking and JSONL prediction logs.
+- PSI-based data drift detection.
+- City-level fairness evaluation.
+- Privacy and identifier classification.
+- ETA and cancellation model cards.
+- Human oversight risk bands.
+- Decision records and risk register.
+
+Cancellation-risk decisions use three operational bands:
+
+| Risk band | Threshold | Action |
+|---|---|---|
+| Low | Below 0.09 | No action |
+| Medium | 0.09 to below 0.50 | Proactive confirmation message |
+| High | 0.50 or above | Human support call |
+
+These actions support human oversight rather than fully automated customer decisions.
+
+## 8. Reproducibility Notes
+
+- Run commands from the repository root.
+- Use the pinned dependencies in `requirements.txt`.
+- Set `PYTHONPATH=.` before executing module-based commands.
+- Keep model artifacts and threshold configuration consistent with the saved pipelines.
+- Generate datasets before running downstream workflows.
+- Do not commit environment secrets, prediction logs, Python caches or local ChromaDB storage.
+- Keep unmerged experiments outside the main branch.
+
+## 9. Project Objective
+
+The Zomato Order Intelligence Platform demonstrates a complete applied machine learning workflow, from data preparation and predictive modelling to retrieval-based support, API serving, monitoring, drift detection and responsible AI practices.

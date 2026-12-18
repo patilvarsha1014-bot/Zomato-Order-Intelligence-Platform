@@ -1,0 +1,8 @@
+{
+    "selected_model": "Logistic Regression - Default",
+    "threshold": 0.09,
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15,
+    "selection_method": "5-fold out-of-fold training probabilities",
+    "training_oof_cost_inr_per_1000": 5679.870401337793
+}

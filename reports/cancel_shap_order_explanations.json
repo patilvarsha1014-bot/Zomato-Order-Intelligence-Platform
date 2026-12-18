@@ -1,0 +1,68 @@
+[
+    {
+        "order_label": "Highest-risk order",
+        "test_row_index": 1279,
+        "order_id": "110762",
+        "cancellation_probability": 0.9458765983581543,
+        "base_value": 0.20490075647830963,
+        "raw_margin": 2.8608453273773193,
+        "top_contributions": [
+            {
+                "feature": "num__order_value_inr",
+                "contribution": 0.8533250093460083
+            },
+            {
+                "feature": "cat__payment_mode_cod",
+                "contribution": 0.7186807990074158
+            },
+            {
+                "feature": "num__rider_load",
+                "contribution": 0.596626877784729
+            }
+        ]
+    },
+    {
+        "order_label": "Median-risk order",
+        "test_row_index": 318,
+        "order_id": "100283",
+        "cancellation_probability": 0.2106243222951889,
+        "base_value": 0.20490075647830963,
+        "raw_margin": -1.3211662769317627,
+        "top_contributions": [
+            {
+                "feature": "num__rider_load",
+                "contribution": 0.6070988178253174
+            },
+            {
+                "feature": "num__order_value_inr",
+                "contribution": -0.5260178446769714
+            },
+            {
+                "feature": "num__distance_km",
+                "contribution": -0.47311943769454956
+            }
+        ]
+    },
+    {
+        "order_label": "Lowest-risk order",
+        "test_row_index": 2088,
+        "order_id": "108288",
+        "cancellation_probability": 0.0019093179143965244,
+        "base_value": 0.20490075647830963,
+        "raw_margin": -6.259098052978516,
+        "top_contributions": [
+            {
+                "feature": "num__order_value_inr",
+                "contribution": -2.2498905658721924
+            },
+            {
+                "feature": "num__rating",
+                "contribution": -0.8472140431404114
+            },
+            {
+                "feature": "num__distance_km",
+                "contribution": -0.6726322174072266
+            }
+        ]
+    }
+]

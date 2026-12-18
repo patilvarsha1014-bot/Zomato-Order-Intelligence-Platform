@@ -1,0 +1,4 @@
+Risk Band,Orders,Expected Orders per 1000,TN,FP,FN,TP,Cost per 1000 (INR)
+Low,1896,792.64,1836,0,60,0,3010.03
+Medium,476,199.0,0,392,0,84,2458.19
+High,20,8.36,0,7,0,13,43.9

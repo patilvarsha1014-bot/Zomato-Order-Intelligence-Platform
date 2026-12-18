@@ -1,0 +1,166 @@
+{
+    "zero_shot": {
+        "prompt": "zero_shot",
+        "accuracy": 0.37,
+        "invalid_output_rate": 0.0,
+        "invalid_count": 0,
+        "class_metrics": {
+            "wrong_item": {
+                "precision": 0.2465753424657534,
+                "recall": 1.0
+            },
+            "payment_failure": {
+                "precision": 0.5454545454545454,
+                "recall": 0.2608695652173913
+            },
+            "refund": {
+                "precision": 1.0,
+                "recall": 0.38461538461538464
+            },
+            "account": {
+                "precision": 1.0,
+                "recall": 0.38461538461538464
+            },
+            "delivery_delay": {
+                "precision": 0.5,
+                "recall": 0.16666666666666666
+            },
+            "food_quality": {
+                "precision": 0,
+                "recall": 0.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                17,
+                6,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                0,
+                5,
+                5,
+                0,
+                3,
+                0
+            ],
+            [
+                8,
+                0,
+                0,
+                5,
+                0,
+                0
+            ],
+            [
+                15,
+                0,
+                0,
+                0,
+                3,
+                0
+            ],
+            [
+                15,
+                0,
+                0,
+                0,
+                0,
+                0
+            ]
+        ]
+    },
+    "few_shot": {
+        "prompt": "few_shot",
+        "accuracy": 0.8,
+        "invalid_output_rate": 0.0,
+        "invalid_count": 0,
+        "class_metrics": {
+            "wrong_item": {
+                "precision": 0.5625,
+                "recall": 1.0
+            },
+            "payment_failure": {
+                "precision": 1.0,
+                "recall": 0.6956521739130435
+            },
+            "refund": {
+                "precision": 1.0,
+                "recall": 1.0
+            },
+            "account": {
+                "precision": 1.0,
+                "recall": 0.9230769230769231
+            },
+            "delivery_delay": {
+                "precision": 0.7272727272727273,
+                "recall": 0.8888888888888888
+            },
+            "food_quality": {
+                "precision": 1.0,
+                "recall": 0.3333333333333333
+            }
+        },
+        "confusion_matrix": [
+            [
+                18,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            [
+                6,
+                16,
+                0,
+                0,
+                1,
+                0
+            ],
+            [
+                0,
+                0,
+                13,
+                0,
+                0,
+                0
+            ],
+            [
+                1,
+                0,
+                0,
+                12,
+                0,
+                0
+            ],
+            [
+                2,
+                0,
+                0,
+                0,
+                16,
+                0
+            ],
+            [
+                5,
+                0,
+                0,
+                0,
+                5,
+                5
+            ]
+        ]
+    }
+}

@@ -1,0 +1,40 @@
+|--- num__distance_km <= 8.27
+|   |--- cat__payment_mode_cod <= 0.50
+|   |   |--- num__order_value_inr <= 1073.50
+|   |   |   |--- num__rider_load <= 2.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__rider_load >  2.50
+|   |   |   |   |--- class: 0
+|   |   |--- num__order_value_inr >  1073.50
+|   |   |   |--- num__rider_load <= 3.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__rider_load >  3.50
+|   |   |   |   |--- class: 0
+|   |--- cat__payment_mode_cod >  0.50
+|   |   |--- num__rider_load <= 4.50
+|   |   |   |--- num__order_value_inr <= 1150.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__order_value_inr >  1150.00
+|   |   |   |   |--- class: 0
+|   |   |--- num__rider_load >  4.50
+|   |   |   |--- class: 0
+|--- num__distance_km >  8.27
+|   |--- num__rider_load <= 2.50
+|   |   |--- cat__payment_mode_cod <= 0.50
+|   |   |   |--- num__order_value_inr <= 1013.50
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__order_value_inr >  1013.50
+|   |   |   |   |--- class: 0
+|   |   |--- cat__payment_mode_cod >  0.50
+|   |   |   |--- class: 0
+|   |--- num__rider_load >  2.50
+|   |   |--- num__order_value_inr <= 580.50
+|   |   |   |--- num__avg_prep_min <= 18.45
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__avg_prep_min >  18.45
+|   |   |   |   |--- class: 0
+|   |   |--- num__order_value_inr >  580.50
+|   |   |   |--- num__hour_cos <= -0.79
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__hour_cos >  -0.79
+|   |   |   |   |--- class: 0

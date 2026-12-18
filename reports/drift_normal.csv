@@ -1,0 +1,8 @@
+Feature,Feature status,Reference rows,Actual rows,KS statistic,KS p-value,PSI,Bins used,Drift status
+items,Model feature,9568,2392,0.008048,0.99962,0.000903,7,No drift
+order_value_inr,Model feature,9568,2392,0.013273,0.886114,0.001771,10,No drift
+distance_km,Model feature,9180,2301,0.014177,0.847073,0.002543,10,No drift
+prep_time_min,Model feature,9282,2318,0.014361,0.832381,0.002466,10,No drift
+rider_load,Model feature,9287,2314,0.004769,1.0,0.000959,6,No drift
+promo_used,Model feature,9568,2392,0.008048,0.99962,0.0,1,No drift
+weather,Model feature,9568,2392,,,0.000682,4,No drift
