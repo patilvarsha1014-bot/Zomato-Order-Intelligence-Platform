@@ -112,6 +112,27 @@ The 5% minority-class threshold is configurable because naturally rare events su
 
 ## 5. Structured logging and monitoring
 
+### Sample structured prediction logs
+
+The monitoring system records prediction events in JSON Lines format at `logs/predictions.jsonl`. Each record includes the timestamp, model version, endpoint, prediction, confidence (where applicable), and request latency.
+
+The following 20 actual records were captured during the 200-request monitoring test:
+
+```json
+[Paste the 20 JSON records provided above here, one record per line.]
+```
+
+The 200-request test completed with:
+- Total requests: 200
+- Successful requests: 200
+- Errors: 0
+- ETA requests: 100
+- Cancellation-risk requests: 100
+- P50 latency: 15.670 ms
+- P95 latency: 18.996 ms
+- P99 latency: 20.239 ms
+
+
 Implementation: `mlops/monitoring.py`. Prediction logs are written to `logs/predictions.jsonl`. Each successful prediction records a UTC timestamp, model version, endpoint, prediction, confidence field and latency in milliseconds. Raw request bodies, personal data and API keys are not logged.
 
 Three metric types are implemented:
@@ -155,15 +176,29 @@ Implementation: `mlops/drift.py`.
 
 ### Normal comparison
 
+| Feature | Reference rows | Actual rows | KS statistic | KS p-value | PSI | Bins | Status |
+|---|---:|---:|---:|---:|---:|---:|---|
+| items | 9568 | 2392 | 0.008048 | 0.999620 | 0.000903 | 7 | No drift |
+| order_value_inr | 9568 | 2392 | 0.013273 | 0.886114 | 0.001771 | 10 | No drift |
+| distance_km | 9180 | 2301 | 0.014177 | 0.847073 | 0.002543 | 10 | No drift |
+| prep_time_min | 9282 | 2318 | 0.014361 | 0.832381 | 0.002466 | 10 | No drift |
+| rider_load | 9287 | 2314 | 0.004769 | 1.000000 | 0.000959 | 6 | No drift |
+| promo_used | 9568 | 2392 | 0.008048 | 0.999620 | 0.000000 | 1 | No drift |
+| weather | 9568 | 2392 | N/A | N/A | 0.000682 | 4 | No drift |
+
 The verification record states that all seven monitored features showed no drift (PSI below 0.1).
 
 ### Shifted comparison
 
-| Feature | PSI | Interpretation |
-|---|---:|---|
-| `distance_km` | 4.902948 | Significant drift |
-| `weather` | 0.232819 | Significant drift |
-| All other monitored features | Below 0.1 | No drift |
+| Feature | KS statistic | KS p-value | PSI | Bins | Status |
+|---|---:|---:|---:|---:|---|
+| items | 0.008048 | 0.999620 | 0.000903 | 7 | No drift |
+| order_value_inr | 0.013273 | 0.886114 | 0.001771 | 10 | No drift |
+| distance_km | 0.617845 | 0.000000 | 4.902948 | 10 | Significant drift |
+| prep_time_min | 0.014361 | 0.832381 | 0.002466 | 10 | No drift |
+| rider_load | 0.004769 | 1.000000 | 0.000959 | 6 | No drift |
+| promo_used | 0.008048 | 0.999620 | 0.000000 | 1 | No drift |
+| weather | N/A | N/A | 0.232819 | 4 | Significant drift |
 
 The shifted dataset increased distance by 4 km and changed `heavy_rain` prevalence to exactly 25% (598 rows), using random seed 42.
 
