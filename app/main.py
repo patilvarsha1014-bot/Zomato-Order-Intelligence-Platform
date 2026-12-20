@@ -7,6 +7,7 @@ from typing import Literal
 
 import joblib
 import pandas as pd
+import numpy as np
 
 
 from fastapi import FastAPI
@@ -388,4 +389,31 @@ def support_ask(request: SupportRequest):
             "harmful_content_guard": harmful_result,
             "output_guard": "applied"
         }
+    }
+
+@app.get("/monitoring/metrics")
+def get_monitoring_metrics():
+
+    metrics = monitoring.get_metrics()
+
+    latencies = metrics["latencies_ms"]
+
+    if latencies:
+        latency_p50 = float(np.percentile(latencies, 50))
+        latency_p95 = float(np.percentile(latencies, 95))
+        latency_p99 = float(np.percentile(latencies, 99))
+    else:
+        latency_p50 = 0.0
+        latency_p95 = 0.0
+        latency_p99 = 0.0
+
+    return {
+        "total_predictions": metrics["total_predictions"],
+        "total_errors": metrics["total_errors"],
+        "cancel_flagged_share_last_100": metrics[
+            "cancel_flagged_share_last_100"
+        ],
+        "latency_p50_ms": round(latency_p50, 3),
+        "latency_p95_ms": round(latency_p95, 3),
+        "latency_p99_ms": round(latency_p99, 3)
     }
