@@ -325,6 +325,7 @@ Expected result: Uvicorn starts the FastAPI application on port 8000 and loads t
 | POST | `/predict/eta` | Delivery-time prediction |
 | POST | `/predict/cancel-risk` | Cancellation-risk prediction |
 | POST | `/support/ask` | Retrieval-based support response |
+| GET | `/monitoring/metrics` | Prediction counts, errors and latency metrics |
 
 Interactive API documentation:
 
